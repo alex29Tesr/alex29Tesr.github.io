@@ -7,6 +7,9 @@
   <meta name="description" content="Explore your photos and videos on an interactive world map. Edit GPS geotags, copy & paste coordinates, edit media, and back up your memories privately.">
   <link rel="icon" type="image/jpeg" href="icon.jpg">
 
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9317237571919666" crossorigin="anonymous"></script>
+
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alex29tesr.github.io/">
@@ -446,6 +449,27 @@
       max-width: 620px;
       margin: 0 auto 36px;
       font-size: 16px;
+    }
+
+    /* Policy-Compliant Ad Container (Safe spacing from interactive elements) */
+    .ad-slot-wrapper {
+      margin: 28px auto;
+      padding: 16px;
+      max-width: 960px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(22, 19, 43, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      opacity: 0.65;
     }
 
     /* Screenshots Gallery */
@@ -911,6 +935,20 @@
       </div>
     </section>
 
+    <!--
+      ADSENSE DISPLAY AD SLOT (Uncomment after AdSense approves your site and gives you a data-ad-slot number):
+      <div class="ad-slot-wrapper">
+        <span class="ad-label">Advertisement</span>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-9317237571919666"
+             data-ad-slot="REPLACE_WITH_YOUR_AD_SLOT_ID"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    -->
+
     <section id="faq" class="section">
       <div class="reveal">
         <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
@@ -961,13 +999,14 @@
       <div class="footer-links">
         <span><span data-i18n="footer_support">Support:</span> <a href="mailto:kutakspivpraca@gmail.com">kutakspivpraca@gmail.com</a></span>
         <a href="https://gist.githubusercontent.com/alex29Tesr/8e0970eefc2e47d9eba80d138924e005/raw/07dd1a59a1f03216e7fac4fd101891345b6d4c96/privacy.md" target="_blank" rel="noopener" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="ads.txt">ads.txt</a>
         <a href="app-ads.txt">app-ads.txt</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Bidirectional Scroll Reveal (replays both when scrolling down and scrolling back up)
+    // Bidirectional Scroll Reveal
     const revealElements = document.querySelectorAll(".reveal");
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
