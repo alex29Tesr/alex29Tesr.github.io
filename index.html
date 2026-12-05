@@ -42,9 +42,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.16), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.10), transparent 45%);
+        radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.18), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.12), transparent 48%);
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
@@ -60,21 +60,56 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
+
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 28px rgba(236, 72, 153, 0.4); }
+      50% { box-shadow: 0 12px 38px rgba(139, 92, 246, 0.65); }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
 
     /* Header */
     header {
       padding: 14px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(12, 10, 24, 0.88);
+      background: rgba(12, 10, 24, 0.85);
     }
 
     .nav {
@@ -87,38 +122,63 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 21px;
       letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       object-fit: cover;
-      border: 1px solid rgba(236, 72, 153, 0.45);
-      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
+      border: 1px solid rgba(236, 72, 153, 0.5);
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-6deg) scale(1.06);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
     }
 
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s;
+    }
+
     .nav-links a:hover {
       color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .lang-select {
@@ -131,18 +191,19 @@
       font-weight: 500;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .lang-select:hover, .lang-select:focus {
       border-color: var(--pink);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.25);
     }
 
     /* Hero Section */
     .hero {
-      padding: 60px 0 52px;
+      padding: 56px 0 48px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 0.95fr 1.05fr;
       align-items: center;
       gap: 44px;
     }
@@ -154,7 +215,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(236, 72, 153, 0.14);
-      border: 1px solid rgba(236, 72, 153, 0.35);
+      border: 1px solid rgba(236, 72, 153, 0.38);
       color: #f472b6;
       font-size: 13px;
       font-weight: 600;
@@ -162,21 +223,23 @@
     }
 
     .hero h1 {
-      font-size: clamp(30px, 4.8vw, 52px);
+      font-size: clamp(32px, 4.5vw, 52px);
       font-weight: 800;
-      line-height: 1.13;
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 25%, #f472b6 75%, #a78bfa 100%);
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 15%, #f472b6 50%, #a78bfa 85%, #ffffff 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: gradientShift 7s ease infinite;
     }
 
     .hero-subtitle {
       font-size: 17px;
       color: var(--text-muted);
-      margin-bottom: 28px;
-      max-width: 540px;
+      margin-bottom: 30px;
+      max-width: 520px;
     }
 
     .cta-group {
@@ -195,25 +258,24 @@
       gap: 12px;
       background: linear-gradient(135deg, #ec4899, #8b5cf6);
       color: #ffffff;
-      padding: 13px 24px;
+      padding: 14px 26px;
       border-radius: 14px;
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 26px rgba(236, 72, 153, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pulseGlow 3.5s infinite;
     }
 
     .btn-play:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.5);
+      transform: translateY(-3px) scale(1.02);
     }
 
     .btn-play small {
       display: block;
       font-size: 11px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       line-height: 1;
       margin-bottom: 2px;
       text-align: left;
@@ -227,70 +289,42 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 14px 20px;
+      padding: 15px 22px;
       border-radius: 14px;
       font-weight: 600;
       font-size: 15px;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
     }
 
     .btn-secondary:hover {
       border-color: var(--cyan);
       background: var(--bg-card-hover);
+      transform: translateY(-2px);
     }
 
-    /* Desktop QR Box */
-    .qr-box {
-      margin-top: 24px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(22, 19, 43, 0.75);
-      border: 1px solid var(--border);
-      padding: 10px 16px 10px 10px;
-      border-radius: 16px;
-    }
-
-    .qr-box img {
-      width: 64px;
-      height: 64px;
-      border-radius: 8px;
-      background: #fff;
-      padding: 4px;
-    }
-
-    .qr-text {
-      font-size: 13px;
-      color: var(--text-muted);
-      max-width: 210px;
-      line-height: 1.35;
-    }
-
-    .qr-text strong {
-      display: block;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    /* Hero Showcase Image */
-    .hero-media {
+    /* Right Hero Column: Large Banner + Large QR on Desktop */
+    .hero-right {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 20px;
     }
 
     .hero-card {
       width: 100%;
-      max-width: 340px;
-      border-radius: 26px;
+      max-width: 560px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 2px solid rgba(236, 72, 153, 0.4);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(139, 92, 246, 0.22);
+      border: 2px solid rgba(236, 72, 153, 0.45);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.7), 0 0 48px rgba(139, 92, 246, 0.28);
       cursor: zoom-in;
-      transition: transform 0.25s;
+      animation: floatSlow 6s ease-in-out infinite;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
 
     .hero-card:hover {
-      transform: translateY(-4px) scale(1.01);
+      border-color: #f472b6;
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.8), 0 0 60px rgba(236, 72, 153, 0.4);
     }
 
     .hero-card img {
@@ -299,14 +333,74 @@
       display: block;
     }
 
+    /* Large Desktop QR Card on the Right */
+    .qr-box {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(22, 19, 43, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      padding: 16px 22px;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .qr-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    .qr-text {
+      text-align: left;
+    }
+
+    .qr-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .qr-text strong {
+      display: block;
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .qr-text span {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .qr-box img {
+      width: 118px;
+      height: 118px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
     /* Sections */
     .section {
-      padding: 48px 0;
+      padding: 54px 0;
     }
 
     .section-title {
       text-align: center;
-      font-size: clamp(24px, 3.5vw, 36px);
+      font-size: clamp(26px, 3.5vw, 38px);
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -315,11 +409,15 @@
       text-align: center;
       color: var(--text-muted);
       max-width: 620px;
-      margin: 0 auto 36px;
+      margin: 0 auto 38px;
       font-size: 16px;
     }
 
     /* Screenshots Gallery */
+    .screens-wrapper {
+      width: 100%;
+    }
+
     .screens-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -331,13 +429,14 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 14px;
-      transition: transform 0.25s, border-color 0.25s;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
       cursor: zoom-in;
     }
 
     .screen-item:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--pink);
+      box-shadow: 0 18px 40px rgba(236, 72, 153, 0.18);
     }
 
     .screen-item img {
@@ -369,38 +468,46 @@
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 26px;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, background 0.3s, box-shadow 0.3s;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(236, 72, 153, 0.45);
+      transform: translateY(-4px);
+      border-color: rgba(236, 72, 153, 0.5);
       background: var(--bg-card-hover);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(236, 72, 153, 0.14);
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: rgba(236, 72, 153, 0.15);
       color: #f472b6;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 23px;
       margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.12) rotate(4deg);
     }
 
     .card h3 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       margin-bottom: 8px;
     }
@@ -412,7 +519,7 @@
 
     /* FAQ Accordion */
     .faq-list {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto 24px;
       display: flex;
       flex-direction: column;
@@ -424,11 +531,17 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px 22px;
-      transition: border-color 0.2s;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+
+    details.faq-item:hover {
+      border-color: rgba(139, 92, 246, 0.55);
+      background: var(--bg-card-hover);
     }
 
     details.faq-item[open] {
-      border-color: rgba(236, 72, 153, 0.5);
+      border-color: rgba(236, 72, 153, 0.6);
+      background: var(--bg-card-hover);
     }
 
     details.faq-item summary {
@@ -448,10 +561,10 @@
 
     details.faq-item summary::after {
       content: "+";
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 400;
       color: #f472b6;
-      transition: transform 0.2s;
+      transition: transform 0.25s ease;
       flex-shrink: 0;
     }
 
@@ -463,7 +576,9 @@
       margin-top: 12px;
       color: var(--text-muted);
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
     }
 
     /* Lightbox Modal */
@@ -518,7 +633,7 @@
     }
 
     /* Mobile Optimization */
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .container {
         padding: 0 18px;
       }
@@ -547,6 +662,14 @@
         width: 100%;
       }
 
+      .hero-right {
+        align-items: center;
+      }
+
+      .hero-card {
+        max-width: 100%;
+      }
+
       .qr-box {
         display: none;
       }
@@ -555,20 +678,25 @@
         display: none;
       }
 
-      .hero-card {
-        max-width: 290px;
+      .section {
+        padding: 38px 0;
       }
 
-      .section {
-        padding: 36px 0;
+      /* Full-bleed edge-to-edge swipe carousel without harsh clipping */
+      .screens-wrapper {
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        position: relative;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
       }
 
       .screens-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        gap: 16px;
-        padding-bottom: 12px;
+        gap: 14px;
+        padding: 4px 24px 14px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
@@ -578,8 +706,8 @@
       }
 
       .screen-item {
-        flex: 0 0 78%;
-        max-width: 300px;
+        flex: 0 0 74%;
+        max-width: 285px;
         scroll-snap-align: center;
       }
 
@@ -631,7 +759,7 @@
 
   <main class="container">
     <section class="hero">
-      <div>
+      <div class="reveal">
         <div class="badge" data-i18n="badge">Photo & Video Map • GPS & Media Editor</div>
         <h1 data-i18n="hero_title">Your memories on an interactive world map</h1>
         <p class="hero-subtitle" data-i18n="hero_desc">
@@ -651,64 +779,71 @@
 
           <a href="#screenshots" class="btn-secondary" data-i18n="btn_screens">View Screenshots</a>
         </div>
-
-        <div class="qr-box">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.kutak.geogallery.photomap" alt="Google Play QR Code" loading="lazy">
-          <div class="qr-text">
-            <strong data-i18n="qr_title">Scan with phone</strong>
-            <span data-i18n="qr_desc">Point your camera to open Geo-Gallery directly in Google Play.</span>
-          </div>
-        </div>
       </div>
 
-      <div class="hero-media">
+      <div class="hero-right reveal reveal-delay-1">
         <div class="hero-card" onclick="openLightbox('hero-map.jpg')">
           <img src="hero-map.jpg" alt="Geo-Gallery Interactive Photo Map">
+        </div>
+
+        <div class="qr-box">
+          <div class="qr-text">
+            <span class="qr-badge" data-i18n="qr_badge">Instant Mobile Install</span>
+            <strong data-i18n="qr_title">Scan QR with your phone</strong>
+            <span data-i18n="qr_desc">Point your phone camera here to open Geo-Gallery directly on Google Play.</span>
+          </div>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.kutak.geogallery.photomap" alt="Google Play QR Code" loading="lazy">
         </div>
       </div>
     </section>
 
     <section id="screenshots" class="section">
-      <h2 class="section-title" data-i18n="screens_title">Inside Geo-Gallery</h2>
-      <p class="section-desc" data-i18n="screens_subtitle">
-        Tap any screenshot to view full size. Everything you need to manage locations and edit media in one app.
-      </p>
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="screens_title">Inside Geo-Gallery</h2>
+        <p class="section-desc" data-i18n="screens_subtitle">
+          Tap any screenshot to view full size. Everything you need to manage locations and edit media in one app.
+        </p>
+      </div>
 
-      <div class="screens-grid">
-        <div class="screen-item" onclick="openLightbox('screen-gps.jpg')">
-          <img src="screen-gps.jpg" alt="GPS Geotag Editor" loading="lazy">
-          <div class="screen-caption">
-            <h4 data-i18n="s1_title">Precision GPS Editor</h4>
-            <p data-i18n="s1_desc">Pin locations on map, copy/paste coordinates, and use Saved Places.</p>
+      <div class="screens-wrapper reveal reveal-delay-1">
+        <div class="screens-grid">
+          <div class="screen-item" onclick="openLightbox('screen-gps.jpg')">
+            <img src="screen-gps.jpg" alt="GPS Geotag Editor" loading="lazy">
+            <div class="screen-caption">
+              <h4 data-i18n="s1_title">Precision GPS Editor</h4>
+              <p data-i18n="s1_desc">Pin locations on map, copy/paste coordinates, and use Saved Places.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="screen-item" onclick="openLightbox('screen-photo-edit.jpg')">
-          <img src="screen-photo-edit.jpg" alt="Built-in Photo Editor" loading="lazy">
-          <div class="screen-caption">
-            <h4 data-i18n="s2_title">Built-in Photo Editor</h4>
-            <p data-i18n="s2_desc">Crop with aspect ratios, rotate, straighten, mirror, and draw markers.</p>
+          <div class="screen-item" onclick="openLightbox('screen-photo-edit.jpg')">
+            <img src="screen-photo-edit.jpg" alt="Built-in Photo Editor" loading="lazy">
+            <div class="screen-caption">
+              <h4 data-i18n="s2_title">Built-in Photo Editor</h4>
+              <p data-i18n="s2_desc">Crop with aspect ratios, rotate, straighten, mirror, and draw markers.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="screen-item" onclick="openLightbox('screen-video-edit.jpg')">
-          <img src="screen-video-edit.jpg" alt="Built-in Video Editor" loading="lazy">
-          <div class="screen-caption">
-            <h4 data-i18n="s3_title">Built-in Video Editor</h4>
-            <p data-i18n="s3_desc">Split clips, adjust playback speed, trim timeline, and export cleanly.</p>
+          <div class="screen-item" onclick="openLightbox('screen-video-edit.jpg')">
+            <img src="screen-video-edit.jpg" alt="Built-in Video Editor" loading="lazy">
+            <div class="screen-caption">
+              <h4 data-i18n="s3_title">Built-in Video Editor</h4>
+              <p data-i18n="s3_desc">Split clips, adjust playback speed, trim timeline, and export cleanly.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="features" class="section">
-      <h2 class="section-title" data-i18n="features_title">Key Features</h2>
-      <p class="section-desc" data-i18n="features_subtitle">
-        Built for travelers, photographers, and anyone who wants complete control over their media archive.
-      </p>
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="features_title">Key Features</h2>
+        <p class="section-desc" data-i18n="features_subtitle">
+          Built for travelers, photographers, and anyone who wants complete control over their media archive.
+        </p>
+      </div>
 
       <div class="features-grid">
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">🗺️</div>
           <h3 data-i18n="f1_title">Interactive Photo & Video Map</h3>
           <p data-i18n="f1_desc">
@@ -716,7 +851,7 @@
           </p>
         </div>
 
-        <div class="card">
+        <div class="card reveal reveal-delay-1">
           <div class="card-icon">📍</div>
           <h3 data-i18n="f2_title">Smart Geotagging & Saved Places</h3>
           <p data-i18n="f2_desc">
@@ -724,7 +859,7 @@
           </p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="card-icon">✂️</div>
           <h3 data-i18n="f3_title">Photo & Video Editing Suite</h3>
           <p data-i18n="f3_desc">
@@ -732,7 +867,7 @@
           </p>
         </div>
 
-        <div class="card">
+        <div class="card reveal reveal-delay-1">
           <div class="card-icon">🔒</div>
           <h3 data-i18n="f4_title">Private Backups & Local Control</h3>
           <p data-i18n="f4_desc">
@@ -743,23 +878,40 @@
     </section>
 
     <section id="faq" class="section">
-      <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
-      <p class="section-desc" data-i18n="faq_subtitle">Quick answers about privacy, EXIF metadata, and backups.</p>
+      <div class="reveal">
+        <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <p class="section-desc" data-i18n="faq_subtitle">Everything you need to know about privacy, GPS metadata, media editing, and backups.</p>
+      </div>
 
       <div class="faq-list">
-        <details class="faq-item">
-          <summary data-i18n="q1">Are my photos uploaded to any cloud server?</summary>
-          <p data-i18n="a1">No. All your photos, videos, and GPS edits are processed and stored locally on your device. You stay in 100% control of your files.</p>
+        <details class="faq-item reveal">
+          <summary data-i18n="q1">Are my photos and videos uploaded to any cloud server?</summary>
+          <p data-i18n="a1">No. All your photos, videos, and GPS edits are processed and stored locally on your device. You stay in 100% control of your files without forced cloud sync.</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary data-i18n="q2">Can I add GPS coordinates to photos taken without location enabled?</summary>
-          <p data-i18n="a2">Yes. Open any photo in the GPS Editor, pick a point on the map or search an address, and save the coordinates directly to the file.</p>
+          <p data-i18n="a2">Yes. Open any photo or video in the GPS Editor, pick a point on the map or search an address, and save the coordinates directly to the file.</p>
         </details>
 
-        <details class="faq-item">
-          <summary data-i18n="q3">How do I move my Saved Places and backups to a new phone?</summary>
-          <p data-i18n="a3">Use the built-in Backup feature to export a backup file, transfer it to your new Android device, and restore your locations and settings in one tap.</p>
+        <details class="faq-item reveal">
+          <summary data-i18n="q3">Does Geo-Gallery show videos on the map as well as photos?</summary>
+          <p data-i18n="a3">Yes! Both photos and videos with location tags appear on the map, and you can filter them separately or edit video clips right inside the app.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary data-i18n="q4">Can I copy coordinates from one photo and paste them onto other photos?</summary>
+          <p data-i18n="a4">Yes. Use the one-tap Copy and Paste buttons in the GPS Editor along with Auto-advance mode to quickly tag an entire series of travel shots.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary data-i18n="q5">What editing tools are built into the app?</summary>
+          <p data-i18n="a5">You can crop photos with preset aspect ratios, rotate, straighten, mirror, draw markers, as well as split video clips, trim timelines, and adjust playback speed.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary data-i18n="q6">How do I move my Saved Places and backups to a new phone?</summary>
+          <p data-i18n="a6">Use the built-in Backup feature to export a backup file, transfer it to your new Android device, and restore your locations and settings in one tap.</p>
         </details>
       </div>
     </section>
@@ -781,6 +933,20 @@
   </footer>
 
   <script>
+    // Scroll Reveal Observer
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Lightbox
     function openLightbox(src) {
       document.getElementById("lightboxImg").src = src;
       document.getElementById("lightbox").classList.add("open");
@@ -794,6 +960,7 @@
       if (e.key === "Escape") closeLightbox();
     });
 
+    // Multi-language dictionary
     const translations = {
       en: {
         nav_screens: "Screenshots",
@@ -805,8 +972,9 @@
         hero_desc: "Explore your photos and videos on a map, edit or copy-paste GPS coordinates, trim videos, crop images, and keep full local backups under your control.",
         get_it_on: "GET IT ON",
         btn_screens: "View Screenshots",
-        qr_title: "Scan with phone",
-        qr_desc: "Point your camera to open Geo-Gallery directly in Google Play.",
+        qr_badge: "Instant Mobile Install",
+        qr_title: "Scan QR with your phone",
+        qr_desc: "Point your phone camera here to open Geo-Gallery directly on Google Play.",
         screens_title: "Inside Geo-Gallery",
         screens_subtitle: "Tap any screenshot to view full size. Everything you need to manage locations and edit media in one app.",
         s1_title: "Precision GPS Editor",
@@ -826,13 +994,19 @@
         f4_title: "Private Backups & Local Control",
         f4_desc: "Your media stays on your device. Create portable backups of your geotags and albums anytime without forced cloud uploads.",
         faq_title: "Frequently Asked Questions",
-        faq_subtitle: "Quick answers about privacy, EXIF metadata, and backups.",
-        q1: "Are my photos uploaded to any cloud server?",
-        a1: "No. All your photos, videos, and GPS edits are processed and stored locally on your device. You stay in 100% control of your files.",
+        faq_subtitle: "Everything you need to know about privacy, GPS metadata, media editing, and backups.",
+        q1: "Are my photos and videos uploaded to any cloud server?",
+        a1: "No. All your photos, videos, and GPS edits are processed and stored locally on your device. You stay in 100% control of your files without forced cloud sync.",
         q2: "Can I add GPS coordinates to photos taken without location enabled?",
-        a2: "Yes. Open any photo in the GPS Editor, pick a point on the map or search an address, and save the coordinates directly to the file.",
-        q3: "How do I move my Saved Places and backups to a new phone?",
-        a3: "Use the built-in Backup feature to export a backup file, transfer it to your new Android device, and restore your locations and settings in one tap.",
+        a2: "Yes. Open any photo or video in the GPS Editor, pick a point on the map or search an address, and save the coordinates directly to the file.",
+        q3: "Does Geo-Gallery show videos on the map as well as photos?",
+        a3: "Yes! Both photos and videos with location tags appear on the map, and you can filter them separately or edit video clips right inside the app.",
+        q4: "Can I copy coordinates from one photo and paste them onto other photos?",
+        a4: "Yes. Use the one-tap Copy and Paste buttons in the GPS Editor along with Auto-advance mode to quickly tag an entire series of travel shots.",
+        q5: "What editing tools are built into the app?",
+        a5: "You can crop photos with preset aspect ratios, rotate, straighten, mirror, draw markers, as well as split video clips, trim timelines, and adjust playback speed.",
+        q6: "How do I move my Saved Places and backups to a new phone?",
+        a6: "Use the built-in Backup feature to export a backup file, transfer it to your new Android device, and restore your locations and settings in one tap.",
         footer_copy: "© 2026 Geo-Gallery. All rights reserved.",
         footer_support: "Support:",
         footer_privacy: "Privacy Policy"
@@ -847,8 +1021,9 @@
         hero_desc: "Переглядайте фото й відео на карті, редагуйте або копіюйте GPS-координати, обрізайте знімки, монтуйте відео та зберігайте резервні копії локально.",
         get_it_on: "ЗАВАНТАЖИТИ З",
         btn_screens: "Дивитись скріншоти",
-        qr_title: "Скануйте телефоном",
-        qr_desc: "Наведіть камеру, щоб одразу відкрити Geo-Gallery у Google Play.",
+        qr_badge: "Швидке встановлення",
+        qr_title: "Скануйте QR телефоном",
+        qr_desc: "Наведіть камеру смартфона, щоб одразу відкрити Geo-Gallery у Google Play.",
         screens_title: "Інтерфейс Geo-Gallery",
         screens_subtitle: "Натисніть на будь-який скріншот, щоб збільшити. Усе для роботи з геолокацією та медіа в одному додатку.",
         s1_title: "Точний редактор GPS",
@@ -868,13 +1043,19 @@
         f4_title: "Локальна приватність і бекапи",
         f4_desc: "Усі файли залишаються на вашому смартфоні. Створюйте резервні копії геоданих і альбомів без примусових хмар.",
         faq_title: "Часті запитання",
-        faq_subtitle: "Короткі відповіді про приватність, EXIF-дані та резервні копії.",
-        q1: "Чи завантажуються мої фотографії на сторонні сервери?",
-        a1: "Ні. Усі фото, відео та зміни GPS-координат обробляються та зберігаються виключно на вашому пристрої.",
+        faq_subtitle: "Усе про приватність, GPS-метадані, редагування фото й відео та резервні копії.",
+        q1: "Чи завантажуються мої фото й відео на сторонні сервери?",
+        a1: "Ні. Усі фото, відео та зміни GPS-координат обробляються та зберігаються виключно на вашому пристрої без примусової синхронізації з хмарою.",
         q2: "Чи можна додати координати до фото, зробленого без увімкненої геолокації?",
-        a2: "Так. Відкрийте будь-яке фото в редакторі GPS, вкажіть точку на карті або знайдіть адресу через пошук і збережіть координати у файл.",
-        q3: "Як перенести збережені місця та бекапи на новий смартфон?",
-        a3: "Створіть файл резервної копії у розділі бекапів, перенесіть його на новий Android-пристрій і відновіть усі точки одним натисканням.",
+        a2: "Так. Відкрийте будь-яке фото або відео в редакторі GPS, вкажіть точку на карті чи знайдіть адресу через пошук і збережіть координати у файл.",
+        q3: "Чи відображаються на карті відео разом із фотографіями?",
+        a3: "Так! На карті показуються і фото, і відео з геомітками. Їх можна фільтрувати окремо або редагувати прямо в додатку.",
+        q4: "Чи можна скопіювати координати з одного фото та вставити в інші?",
+        a4: "Так. У редакторі GPS є зручні кнопки «Копіювати» і «Вставити», а також режим автопереходу, щоб швидко проставити геолокацію серії знімків.",
+        q5: "Які інструменти редагування є всередині додатка?",
+        a5: "Доступна обрізка фото за пропорціями, поворот, вирівнювання, віддзеркалення та малювання маркерів, а для відео — нарізка кліпів і зміна швидкості.",
+        q6: "Як перенести збережені місця та бекапи на новий смартфон?",
+        a6: "Створіть файл резервної копії у розділі бекапів, перенесіть його на новий Android-пристрій і відновіть усі точки одним натисканням.",
         footer_copy: "© 2026 Geo-Gallery. Усі права захищено.",
         footer_support: "Підтримка:",
         footer_privacy: "Політика конфіденційності"
@@ -889,7 +1070,8 @@
         hero_desc: "Entdecke Fotos und Videos auf der Karte, bearbeite oder kopiere GPS-Koordinaten, schneide Videos und erstelle lokale Backups.",
         get_it_on: "JETZT BEI",
         btn_screens: "Screenshots ansehen",
-        qr_title: "Mit Smartphone scannen",
+        qr_badge: "Schnelle Installation",
+        qr_title: "QR-Code mit Smartphone scannen",
         qr_desc: "Kamera richten, um Geo-Gallery direkt bei Google Play zu öffnen.",
         screens_title: "Einblick in Geo-Gallery",
         screens_subtitle: "Tippe auf einen Screenshot zur Vollansicht. Alles für Geodaten und Medienbearbeitung in einer App.",
@@ -910,13 +1092,19 @@
         f4_title: "Lokale Privatsphäre & Backups",
         f4_desc: "Deine Medien bleiben auf deinem Gerät. Erstelle Backups deiner Geodaten ohne Cloud-Zwang.",
         faq_title: "Häufig gestellte Fragen",
-        faq_subtitle: "Kurze Antworten zu Datenschutz, EXIF-Metadaten und Backups.",
-        q1: "Werden meine Fotos auf Cloud-Server hochgeladen?",
+        faq_subtitle: "Alles über Datenschutz, GPS-Metadaten, Medienbearbeitung und Backups.",
+        q1: "Werden meine Fotos und Videos auf Cloud-Server hochgeladen?",
         a1: "Nein. Alle Fotos, Videos und GPS-Änderungen werden lokal auf deinem Gerät verarbeitet und gespeichert.",
         q2: "Kann ich GPS-Daten zu Fotos ohne Standort hinzufügen?",
         a2: "Ja. Öffne das Foto im GPS-Editor, wähle einen Punkt auf der Karte und speichere die Koordinaten direkt in der Datei.",
-        q3: "Wie übertrage ich gespeicherte Orte auf ein neues Smartphone?",
-        a3: "Exportiere eine Backup-Datei, übertrage sie auf dein neues Android-Gerät und stelle alles mit einem Tipp wieder her.",
+        q3: "Zeigt Geo-Gallery auch Videos auf der Karte an?",
+        a3: "Ja! Sowohl Fotos als auch Videos mit Standortdaten erscheinen auf der Karte und können direkt bearbeitet werden.",
+        q4: "Kann ich Koordinaten kopieren und auf andere Fotos übertragen?",
+        a4: "Ja. Nutze die Kopieren- und Einfügen-Buttons sowie den automatischen Wechsel zum nächsten Foto.",
+        q5: "Welche Bearbeitungswerkzeuge sind integriert?",
+        a5: "Zuschneiden, Drehen, Begradigen, Spiegeln und Markieren für Fotos sowie Schneiden und Geschwindigkeitsanpassung für Videos.",
+        q6: "Wie übertrage ich gespeicherte Orte auf ein neues Smartphone?",
+        a6: "Exportiere eine Backup-Datei, übertrage sie auf dein neues Android-Gerät und stelle alles mit einem Tipp wieder her.",
         footer_copy: "© 2026 Geo-Gallery. Alle Rechte vorbehalten.",
         footer_support: "Support:",
         footer_privacy: "Datenschutz"
@@ -931,8 +1119,9 @@
         hero_desc: "Explorez vos photos et vidéos sur une carte, modifiez ou copiez les coordonnées GPS, montez vos vidéos et sauvegardez vos données localement.",
         get_it_on: "DISPONIBLE SUR",
         btn_screens: "Voir les captures",
-        qr_title: "Scanner avec le mobile",
-        qr_desc: "Pointez votre caméra pour ouvrir Geo-Gallery sur Google Play.",
+        qr_badge: "Installation rapide",
+        qr_title: "Scannez avec votre mobile",
+        qr_desc: "Pointez votre caméra pour ouvrir Geo-Gallery directement sur Google Play.",
         screens_title: "Aperçu de Geo-Gallery",
         screens_subtitle: "Touchez une capture pour l'agrandir. Tout pour gérer vos lieux et éditer vos médias dans une seule app.",
         s1_title: "Éditeur GPS précis",
@@ -952,13 +1141,19 @@
         f4_title: "Confidentialité locale et sauvegardes",
         f4_desc: "Vos médias restent sur votre appareil. Sauvegardez vos géodonnées sans envoi forcé vers le cloud.",
         faq_title: "Questions fréquentes",
-        faq_subtitle: "Réponses rapides sur la confidentialité, les métadonnées EXIF et les sauvegardes.",
-        q1: "Mes photos sont-elles envoyées sur un serveur cloud ?",
+        faq_subtitle: "Tout sur la confidentialité, les métadonnées GPS, l'édition et les sauvegardes.",
+        q1: "Mes photos et vidéos sont-elles envoyées sur un serveur cloud ?",
         a1: "Non. Toutes vos photos, vidéos et modifications GPS sont traitées et stockées localement sur votre appareil.",
         q2: "Puis-je ajouter des coordonnées GPS à une photo sans localisation ?",
         a2: "Oui. Ouvrez la photo dans l'éditeur GPS, choisissez un point sur la carte et enregistrez les coordonnées dans le fichier.",
-        q3: "Comment transférer mes lieux favoris vers un nouveau téléphone ?",
-        a3: "Exportez un fichier de sauvegarde, transférez-le sur votre nouvel appareil Android et restaurez vos données en un geste.",
+        q3: "Geo-Gallery affiche-t-il aussi les vidéos sur la carte ?",
+        a3: "Oui ! Les photos et les vidéos géolocalisées apparaissent sur la carte et peuvent être éditées directement.",
+        q4: "Puis-je copier les coordonnées d'une photo vers d'autres ?",
+        a4: "Oui, grâce aux boutons Copier/Coller et au passage automatique à la photo suivante.",
+        q5: "Quels outils d'édition sont intégrés ?",
+        a5: "Recadrage, rotation, miroir et marqueurs pour les photos ; découpe et réglage de vitesse pour les vidéos.",
+        q6: "Comment transférer mes lieux favoris vers un nouveau téléphone ?",
+        a6: "Exportez un fichier de sauvegarde, transférez-le sur votre nouvel appareil Android et restaurez vos données en un geste.",
         footer_copy: "© 2026 Geo-Gallery. Tous droits réservés.",
         footer_support: "Support :",
         footer_privacy: "Confidentialité"
@@ -973,8 +1168,9 @@
         hero_desc: "Explora tus fotos y videos en un mapa, edita o copia coordenadas GPS, recorta imágenes, edita videos y crea copias locales.",
         get_it_on: "DISPONIBLE EN",
         btn_screens: "Ver capturas",
+        qr_badge: "Instalación rápida",
         qr_title: "Escanea con tu móvil",
-        qr_desc: "Apunta tu cámara para abrir Geo-Gallery en Google Play.",
+        qr_desc: "Apunta tu cámara para abrir Geo-Gallery directamente en Google Play.",
         screens_title: "Dentro de Geo-Gallery",
         screens_subtitle: "Toca cualquier captura para ampliarla. Todo para gestionar ubicaciones y editar multimedia en una app.",
         s1_title: "Editor GPS de precisión",
@@ -994,13 +1190,19 @@
         f4_title: "Privacidad local y respaldos",
         f4_desc: "Tus archivos permanecen en tu dispositivo. Crea copias de seguridad sin subidas forzadas a la nube.",
         faq_title: "Preguntas frecuentes",
-        faq_subtitle: "Respuestas rápidas sobre privacidad, metadatos EXIF y copias de seguridad.",
-        q1: "¿Se suben mis fotos a algún servidor en la nube?",
+        faq_subtitle: "Todo sobre privacidad, metadatos GPS, edición multimedia y respaldos.",
+        q1: "¿Se suben mis fotos y videos a algún servidor en la nube?",
         a1: "No. Todas tus fotos, videos y ediciones GPS se procesan y guardan localmente en tu dispositivo.",
         q2: "¿Puedo añadir coordenadas GPS a fotos tomadas sin ubicación?",
         a2: "Sí. Abre cualquier foto en el editor GPS, elige un punto en el mapa y guarda las coordenadas en el archivo.",
-        q3: "¿Cómo paso mis lugares guardados a un teléfono nuevo?",
-        a3: "Exporta un archivo de respaldo, pásalo a tu nuevo Android y restaura tus ubicaciones con un toque.",
+        q3: "¿Geo-Gallery también muestra videos en el mapa?",
+        a3: "¡Sí! Tanto fotos como videos con ubicación aparecen en el mapa y se pueden editar dentro de la app.",
+        q4: "¿Puedo copiar coordenadas de una foto y pegarlas en otras?",
+        a4: "Sí, usando los botones Copiar y Pegar junto con el avance automático.",
+        q5: "¿Qué herramientas de edición incluye la app?",
+        a5: "Recorte, rotación, espejo y marcadores para fotos; corte y velocidad de reproducción para videos.",
+        q6: "¿Cómo paso mis lugares guardados a un teléfono nuevo?",
+        a6: "Exporta un archivo de respaldo, pásalo a tu nuevo Android y restaura tus ubicaciones con un toque.",
         footer_copy: "© 2026 Geo-Gallery. Todos los derechos reservados.",
         footer_support: "Soporte:",
         footer_privacy: "Privacidad"
@@ -1015,8 +1217,9 @@
         hero_desc: "Przeglądaj zdjęcia i filmy na mapie, edytuj lub kopiuj współrzędne GPS, przycinaj obrazy, montuj wideo i twórz lokalne kopie zapasowe.",
         get_it_on: "POBIERZ Z",
         btn_screens: "Zobacz zrzuty ekranu",
-        qr_title: "Zeskanuj telefonem",
-        qr_desc: "Skieruj aparat, aby otworzyć Geo-Gallery w Google Play.",
+        qr_badge: "Szybka instalacja",
+        qr_title: "Zeskanuj QR telefonem",
+        qr_desc: "Skieruj aparat, aby otworzyć Geo-Gallery bezpośrednio w Google Play.",
         screens_title: "Wnętrze Geo-Gallery",
         screens_subtitle: "Kliknij dowolny zrzut ekranu, aby powiększyć. Wszystko do zarządzania lokalizacją i edycji mediów.",
         s1_title: "Precyzyjny edytor GPS",
@@ -1036,13 +1239,19 @@
         f4_title: "Lokalna prywatność i kopie",
         f4_desc: "Twoje pliki zostają na urządzeniu. Twórz kopie zapasowe geotagów i albumów bez wymuszonej chmury.",
         faq_title: "Częste pytania",
-        faq_subtitle: "Krótkie odpowiedzi o prywatności, danych EXIF i kopiach zapasowych.",
-        q1: "Czy moje zdjęcia są wysyłane na serwery w chmurze?",
+        faq_subtitle: "Wszystko o prywatności, danych GPS, edycji multimediów i kopiach zapasowych.",
+        q1: "Czy moje zdjęcia i filmy są wysyłane na serwery w chmurze?",
         a1: "Nie. Wszystkie zdjęcia, filmy i zmiany GPS są przetwarzane i zapisywane lokalnie na Twoim urządzeniu.",
         q2: "Czy mogę dodać współrzędne GPS do zdjęcia bez lokalizacji?",
         a2: "Tak. Otwórz zdjęcie w edytorze GPS, wskaż punkt na mapie i zapisz współrzędne bezpośrednio w pliku.",
-        q3: "Jak przenieść zapisane miejsca na nowy telefon?",
-        a3: "Wyeksportuj plik kopii zapasowej, przenieś go na nowy telefon z Androidem i przywróć jednym kliknięciem.",
+        q3: "Czy Geo-Gallery pokazuje na mapie również filmy?",
+        a3: "Tak! Zarówno zdjęcia, jak i filmy z lokalizacją pojawiają się na mapie i można je edytować w aplikacji.",
+        q4: "Czy mogę skopiować współrzędne z jednego zdjęcia na inne?",
+        a4: "Tak, za pomocą przycisków Kopiuj i Wklej oraz automatycznego przechodzenia do kolejnego zdjęcia.",
+        q5: "Jakie narzędzia edycji są wbudowane w aplikację?",
+        a5: "Kadrowanie, obracanie, odbicie lustrzane i markery dla zdjęć oraz cięcie i zmiana prędkości dla wideo.",
+        q6: "Jak przenieść zapisane miejsca na nowy telefon?",
+        a6: "Wyeksportuj plik kopii zapasowej, przenieś go na nowy telefon z Androidem i przywróć jednym kliknięciem.",
         footer_copy: "© 2026 Geo-Gallery. Wszelkie prawa zastrzeżone.",
         footer_support: "Wsparcie:",
         footer_privacy: "Polityka prywatności"
@@ -1057,8 +1266,9 @@
         hero_desc: "Esplora foto e video su una mappa, modifica o copia coordinate GPS, ritaglia immagini, monta video e crea backup locali.",
         get_it_on: "DISPONIBILE SU",
         btn_screens: "Vedi screenshot",
+        qr_badge: "Installazione rapida",
         qr_title: "Scansiona col telefono",
-        qr_desc: "Inquadra con la fotocamera per aprire Geo-Gallery su Google Play.",
+        qr_desc: "Inquadra con la fotocamera per aprire Geo-Gallery direttamente su Google Play.",
         screens_title: "Dentro Geo-Gallery",
         screens_subtitle: "Tocca uno screenshot per ingrandirlo. Tutto per gestire posizioni e modificare media in un'unica app.",
         s1_title: "Editor GPS di precisione",
@@ -1078,13 +1288,19 @@
         f4_title: "Privacy locale e backup",
         f4_desc: "I tuoi file restano sul dispositivo. Crea backup di geotag e album senza cloud obbligatorio.",
         faq_title: "Domande frequenti",
-        faq_subtitle: "Risposte rapide su privacy, metadati EXIF e backup.",
-        q1: "Le mie foto vengono caricate su server cloud?",
+        faq_subtitle: "Tutto su privacy, metadati GPS, editing multimediale e backup.",
+        q1: "Le mie foto e i miei video vengono caricati su server cloud?",
         a1: "No. Tutte le foto, i video e le modifiche GPS vengono elaborati e salvati localmente sul tuo dispositivo.",
         q2: "Posso aggiungere coordinate GPS a foto scattate senza posizione?",
         a2: "Sì. Apri qualsiasi foto nell'editor GPS, scegli un punto sulla mappa e salva le coordinate nel file.",
-        q3: "Come trasferisco i luoghi salvati su un nuovo telefono?",
-        a3: "Esporta un file di backup, trasferiscilo sul nuovo dispositivo Android e ripristina tutto con un tocco.",
+        q3: "Geo-Gallery mostra anche i video sulla mappa?",
+        a3: "Sì! Sia le foto che i video con tag di posizione appaiono sulla mappa e possono essere modificati nell'app.",
+        q4: "Posso copiare le coordinate da una foto e incollarle su altre?",
+        a4: "Sì, usando i pulsanti Copia e Incolla insieme all'avanzamento automatico.",
+        q5: "Quali strumenti di editing sono integrati?",
+        a5: "Ritaglio, rotazione, specchio e marcatori per le foto; taglio e velocità di riproduzione per i video.",
+        q6: "Come trasferisco i luoghi salvati su un nuovo telefono?",
+        a6: "Esporta un file di backup, trasferiscilo sul nuovo dispositivo Android e ripristina tutto con un tocco.",
         footer_copy: "© 2026 Geo-Gallery. Tutti i diritti riservati.",
         footer_support: "Supporto:",
         footer_privacy: "Privacy Policy"
@@ -1099,8 +1315,9 @@
         hero_desc: "Explore fotos e vídeos no mapa, edite ou copie coordenadas GPS, corte imagens, edite vídeos e faça backups locais.",
         get_it_on: "DISPONÍVEL NO",
         btn_screens: "Ver capturas",
+        qr_badge: "Instalação rápida",
         qr_title: "Escaneie com o celular",
-        qr_desc: "Aponte a câmera para abrir o Geo-Gallery no Google Play.",
+        qr_desc: "Aponte a câmera para abrir o Geo-Gallery diretamente no Google Play.",
         screens_title: "Por dentro do Geo-Gallery",
         screens_subtitle: "Toque em qualquer captura para ampliar. Tudo para gerenciar locais e editar mídia em um só app.",
         s1_title: "Editor GPS de precisão",
@@ -1120,13 +1337,19 @@
         f4_title: "Privacidade local e backups",
         f4_desc: "Seus arquivos ficam no seu dispositivo. Crie backups sem uploads forçados para a nuvem.",
         faq_title: "Perguntas frequentes",
-        faq_subtitle: "Respostas rápidas sobre privacidade, metadados EXIF e backups.",
-        q1: "Minhas fotos são enviadas para algum servidor na nuvem?",
+        faq_subtitle: "Tudo sobre privacidade, metadados GPS, edição de mídia e backups.",
+        q1: "Minhas fotos e vídeos são enviados para algum servidor na nuvem?",
         a1: "Não. Todas as suas fotos, vídeos e edições de GPS são processados e armazenados localmente no seu dispositivo.",
         q2: "Posso adicionar coordenadas GPS a fotos tiradas sem localização?",
         a2: "Sim. Abra qualquer foto no editor GPS, escolha um ponto no mapa e salve as coordenadas no arquivo.",
-        q3: "Como transfiro meus locais salvos para um celular novo?",
-        a3: "Exporte um arquivo de backup, transfira para o novo Android e restaure suas localizações com um toque.",
+        q3: "O Geo-Gallery também mostra vídeos no mapa?",
+        a3: "Sim! Tanto fotos quanto vídeos com localização aparecem no mapa e podem ser editados no aplicativo.",
+        q4: "Posso copiar coordenadas de uma foto e colar em outras?",
+        a4: "Sim, usando os botões Copiar e Colar junto com o avanço automático.",
+        q5: "Quais ferramentas de edição estão integradas?",
+        a5: "Corte, rotação, espelho e marcadores para fotos; corte e velocidade de reprodução para vídeos.",
+        q6: "Como transfiro meus locais salvos para um celular novo?",
+        a6: "Exporte um arquivo de backup, transfira para o novo Android e restaure suas localizações com um toque.",
         footer_copy: "© 2026 Geo-Gallery. Todos os direitos reservados.",
         footer_support: "Suporte:",
         footer_privacy: "Política de Privacidade"
